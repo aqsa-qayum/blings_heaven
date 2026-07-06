@@ -1,0 +1,57 @@
+ayment callback received: {
+  method: 'POST',
+  orderId: '9ad0b4a3-e392-4931-829d-a26ec7eeced1',
+  url: '/api/payments/callback/9ad0b4a3-e392-4931-829d-a26ec7eeced1',
+  query: {},
+  body: [Object: null prototype] {
+    pp_Amount: '266.00',
+    pp_BillReference: 'ORD-1763590964067-MIUWV0',
+    pp_Description: 'Order ORD-1763590964067-MIUWV0',
+    pp_Language: 'EN',
+    pp_MerchantID: 'MC12345',
+    pp_Password: 'test1234',
+    pp_ResponseCode: '110',
+    pp_ResponseMessage: 'Please provide a valid value for pp_ReturnURL.',
+    pp_ReturnURL: 'http://localhost:5000/api/payments/callback/9ad0b4a3-e392-4931-829d-a26ec7eeced1',
+    pp_SecureHash: 'B5365C3EA3137DCF19F91CAEC964C28A59133E127314E481115A9F59A77A5C15',
+    pp_SubMerchantID: '',
+    pp_TxnCurrency: 'PKR',
+    pp_TxnDateTime: '20251119222244',
+    pp_TxnExpiryDateTime: '20251119225244',
+    pp_TxnRefNo: 'TXN1763590964079IO9U931',
+    pp_TxnType: 'MWALLET',
+    pp_Version: '1.1',
+    ppmpf_1: 'aqsa',
+    ppmpf_2: 'aqsa18@gmail.com',
+    ppmpf_3: '03090123320',
+    ppmpf_4: '',
+    ppmpf_5: ''
+  }
+}
+JazzCash callback data: {
+  pp_TxnRefNo: 'TXN1763590964079IO9U931',
+  pp_ResponseCode: '110',
+  pp_ResponseMessage: 'Please provide a valid value for pp_ReturnURL.',
+  pp_AuthCode: '',
+  pp_SettlementExpiry: '',
+  pp_TxnDateTime: '20251119222244',
+  pp_BillReference: 'ORD-1763590964067-MIUWV0',
+  pp_RetreivalReferenceNo: '',
+  pp_Amount: '266.00',
+  pp_OrderID: '',
+  pp_VerificationCode: 'B5365C3EA3137DCF19F91CAEC964C28A59133E127314E481115A9F59A77A5C15'
+}
+JazzCash verification result: {
+  isValid: false,
+  isSuccess: false,
+  message: 'Please provide a valid value for pp_ReturnURL.',
+  paymentStatus: 'failed',
+  transactionId: 'TXN1763590964079IO9U931'
+}
+Redirecting to: /order-confirmation/9ad0b4a3-e392-4931-829d-a26ec7eeced1?status=failed
+3:22:44 AM [express] POST /api/payments/callback/9ad0b4a3-e392-4931-829d-a26ec7eeced1 302 in 7ms
+3:22:44 AM [express] GET /api/auth/me 401 in 2ms :: {"error":"Not authenticated"}
+3:22:44 AM [express] GET /api/site-settings 304 in 3ms :: {"id":"bcbd3d66-8251-498c-8bd3-bceed11d505…
+3:22:44 AM [express] GET /api/orders/9ad0b4a3-e392-4931-829d-a26ec7eeced1 200 in 2ms :: {"id":"9ad0b…
+  const createOrderMutation = useMutation({
+  const createOrderMutation = useMutation({

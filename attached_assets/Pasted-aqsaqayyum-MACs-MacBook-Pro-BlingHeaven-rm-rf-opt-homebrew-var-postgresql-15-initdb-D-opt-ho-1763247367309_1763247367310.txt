@@ -1,0 +1,98 @@
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % rm -rf /opt/homebrew/var/postgresql@15/*
+initdb -D /opt/homebrew/var/postgresql@15
+zsh: sure you want to delete all the files in /opt/homebrew/var/postgresql@15 [yn]? y
+zsh: no matches found: /opt/homebrew/var/postgresql@15/*
+The files belonging to this database system will be owned by user "aqsaqayyum".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /opt/homebrew/var/postgresql@15 ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Asia/Karachi
+creating configuration files ... ok
+running bootstrap script ... 
+ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+You can change this by editing pg_hba.conf or using the option -A, or
+--auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D '/opt/homebrew/var/postgresql@15' -l logfile start
+
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % 
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % initdb -D /opt/homebrew/var/postgresql@15
+The files belonging to this database system will be owned by user "aqsaqayyum".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+initdb: error: directory "/opt/homebrew/var/postgresql@15" exists but is not empty
+If you want to create a new database system, either remove or empty
+the directory "/opt/homebrew/var/postgresql@15" or run initdb
+with an argument other than "/opt/homebrew/var/postgresql@15".
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % brew services start postgresql@15
+==> Successfully started `postgresql@15` (label: homebrew.mxcl.postgresql@15)
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % psql
+psql: error: connection to server on socket "/tmp/.s.PGSQL.5432" failed: FATAL:  role "root" does not exist
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % psql -U aqsaqayyum
+psql: error: connection to server on socket "/tmp/.s.PGSQL.5432" failed: FATAL:  database "aqsaqayyum" does not exist
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % psql -U aqsaqayyum -d postgres
+psql (14.15 (Homebrew), server 15.15 (Homebrew))
+WARNING: psql major version 14, server major version 15.
+         Some psql features might not work.
+Type "help" for help.
+
+postgres=# CREATE DATABASE blings_heaven OWNER aqsaqayyum;
+CREATE DATABASE
+postgres=# psql -U aqsaqayyum
+postgres-# CREATE USER admin WITH PASSWORD 'TestPass123!';
+ERROR:  syntax error at or near "psql"
+LINE 1: psql -U aqsaqayyum
+        ^
+postgres=# psql -U aqsaqayyum
+CREATE USER admin WITH PASSWORD TestPass123!
+postgres-# GRANT ALL PRIVILEGES ON DATABASE blings_heaven TO admin;
+ERROR:  syntax error at or near "psql"
+LINE 1: psql -U aqsaqayyum
+        ^
+postgres=# 
+postgres=# 
+postgres=# 
+postgres=# 
+postgres=# 
+postgres=# 
+postgres=# 
+postgres=# GRANT ALL PRIVILEGES ON DATABASE blings_heaven TO blings_admin;
+ERROR:  role "blings_admin" does not exist
+postgres=# GRANT ALL PRIVILEGES ON DATABASE blings_heaven TO admin;
+ERROR:  role "admin" does not exist
+postgres=# CREATE USER admin WITH PASSWORD root;
+ERROR:  syntax error at or near "root"
+LINE 1: CREATE USER admin WITH PASSWORD root;
+                                        ^
+postgres=# CREATE USER admin WITH PASSWORD 'root';
+CREATE ROLE
+postgres=# GRANT ALL PRIVILEGES ON DATABASE blings_heaven TO admin;
+GRANT
+postgres=# \q
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % psql
+psql: error: connection to server on socket "/tmp/.s.PGSQL.5432" failed: FATAL:  role "root" does not exist
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % psql -U aqsaqayyum            
+psql: error: connection to server on socket "/tmp/.s.PGSQL.5432" failed: FATAL:  database "aqsaqayyum" does not exist
+aqsaqayyum@MACs-MacBook-Pro BlingHeaven % 
